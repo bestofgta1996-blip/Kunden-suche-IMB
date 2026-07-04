@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kundensuche</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #ddd; }
+    input { padding: 0.4rem; }
+    form.neu { margin-top: 2rem; display: grid; gap: 0.5rem; max-width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>Kundensuche</h1>
+  <form method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Name oder E-Mail suchen">
+    <button type="submit">Suchen</button>
+  </form>
+
+  {% if query %}
+    <h2>Ergebnisse f&uuml;r "{{ query }}"</h2>
+    {% if ergebnisse %}
+      <table>
+        <tr><th>Vorname</th><th>Nachname</th><th>E-Mail</th><th>Telefon</th><th>Adresse</th></tr>
+        {% for k in ergebnisse %}
+          <tr>
+            <td>{{ k.vorname }}</td>
+            <td>{{ k.nachname }}</td>
+            <td>{{ k.email }}</td>
+            <td>{{ k.telefon }}</td>
+            <td>{{ k.adresse }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>Keine Kunden gefunden.</p>
+    {% endif %}
+  {% endif %}
+
+  <h2>Neuen Kunden anlegen</h2>
+  <form class="neu" method="post" action="/kunde/neu">
+    <input type="text" name="vorname" placeholder="Vorname" required>
+    <input type="text" name="nachname" placeholder="Nachname" required>
+    <input type="email" name="email" placeholder="E-Mail">
+    <input type="text" name="telefon" placeholder="Telefon">
+    <input type="text" name="adresse" placeholder="Adresse">
+    <button type="submit">Speichern</button>
+  </form>
+</body>
+</html>
